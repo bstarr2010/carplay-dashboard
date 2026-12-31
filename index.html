@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d15">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CarPlay">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>CarPlay — Phone Dashboard</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090d15;--panel:#151e2b;--muted:#a7b4c7;--blue:#1768c5}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+    .app{max-width:850px;margin:auto;padding:max(18px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
+    header{display:flex;align-items:center;justify-content:space-between;margin:5px 2px 16px}
+    .brand{display:flex;gap:10px;align-items:center;font-weight:750;letter-spacing:.08em}.brandmark{width:34px;height:34px;border-radius:11px;background:#1b6bc3;display:grid;place-items:center;font-size:19px}
+    .pill{font-size:11px;color:#a8e9c8;background:#143b2d;padding:7px 10px;border-radius:99px}
+    .hero,.panel{background:var(--panel);border:1px solid #253247;border-radius:22px;padding:20px}
+    .time{font-size:clamp(48px,12vw,76px);font-weight:650;letter-spacing:-.06em;line-height:1}
+    .date{color:var(--muted);margin-top:9px;font-size:14px}
+    .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+    .tile{min-height:145px;border:0;border-radius:20px;padding:18px;color:white;text-align:left;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;cursor:pointer}
+    .tile .ico{font-size:30px}.tile strong{font-size:20px}.tile small{font-size:12px;opacity:.82}
+    .maps{background:linear-gradient(145deg,#1768c5,#164a91)}.spotify{background:linear-gradient(145deg,#16834f,#105b3b)}
+    .phone{background:linear-gradient(145deg,#344b69,#27364e)}.messages{background:linear-gradient(145deg,#604a83,#42345e)}
+    .calendar{background:linear-gradient(145deg,#3e6176,#2a4658)}.weather{background:linear-gradient(145deg,#74603a,#4b412d)}
+    .panel{margin-top:13px}.panel h2{font-size:16px;margin:0 0 13px}
+    .row{display:flex;gap:10px;align-items:center}.art{width:48px;height:48px;border-radius:13px;background:#263c35;display:grid;place-items:center;font-size:24px}
+    .grow{flex:1;min-width:0}.sub{font-size:12px;color:var(--muted);margin-top:4px}
+    button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 15px;background:#27364b;color:white}
+    .primary{background:#1768c5}.spotifybtn{background:#16834f}
+    input{width:100%;min-width:0;background:#0e1520;border:1px solid #34445a;border-radius:12px;padding:14px;color:white;font:inherit;margin:2px 0 10px}
+    .hint{font-size:11px;line-height:1.5;color:#93a1b5;margin:12px 2px}
+    footer{text-align:center;color:#77869a;font-size:11px;padding:20px 0 4px}
+    @media(min-width:650px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{min-height:165px}}
+  </style>
+</head>
+<body>
+<main class="app">
+  <header><div class="brand"><div class="brandmark">⌁</div><span>CARPLAY</span></div><span class="pill">PHONE DASHBOARD</span></header>
+  <section class="hero"><div class="time" id="time">--:--</div><div class="date" id="date">Loading date…</div></section>
+  <section class="tiles" aria-label="Apps">
+    <a class="tile maps" href="https://maps.google.com/" target="_blank" rel="noopener"><span class="ico">➤</span><span><strong>Google Maps</strong><br><small>Navigation & places</small></span></a>
+    <a class="tile spotify" href="https://open.spotify.com/" target="_blank" rel="noopener"><span class="ico">♫</span><span><strong>Spotify</strong><br><small>Open music player</small></span></a>
+    <a class="tile phone" href="tel:" aria-label="Open phone"><span class="ico">☎</span><span><strong>Phone</strong><br><small>Calls</small></span></a>
+    <a class="tile messages" href="sms:" aria-label="Open messages"><span class="ico">▤</span><span><strong>Messages</strong><br><small>Texts</small></span></a>
+    <a class="tile calendar" href="https://calendar.google.com/" target="_blank" rel="noopener"><span class="ico">▦</span><span><strong>Calendar</strong><br><small>Schedule</small></span></a>
+    <a class="tile weather" href="https://www.google.com/search?q=weather" target="_blank" rel="noopener"><span class="ico">☼</span><span><strong>Weather</strong><br><small>Forecast</small></span></a>
+  </section>
+  <section class="panel">
+    <h2>Quick destination</h2>
+    <form id="navform"><input id="destination" type="text" placeholder="Where do you want to go?" autocomplete="off" aria-label="Destination"><button class="primary" type="submit">➤ &nbsp;Navigate with Google Maps</button></form>
+  </section>
+  <section class="panel">
+    <h2>Music</h2>
+    <div class="row"><div class="art">♫</div><div class="grow"><strong>Spotify</strong><div class="sub">Open Spotify to choose and control music</div></div><a class="spotifybtn" style="text-decoration:none;padding:12px 15px;border-radius:12px;color:white" href="https://open.spotify.com/" target="_blank" rel="noopener">Open</a></div>
+  </section>
+  <p class="hint">Google Maps and Spotify open their respective apps when installed, or their websites otherwise. This dashboard does not access your accounts or provide embedded playback/navigation controls. Set up destinations and music while parked.</p>
+  <footer>Independent phone dashboard · Not affiliated with Apple</footer>
+</main>
+<script>
+  function updateClock(){
+    const d=new Date();
+    document.getElementById('time').textContent=d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+    document.getElementById('date').textContent=d.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'});
+  }
+  updateClock(); setInterval(updateClock,15000);
+  document.getElementById('navform').addEventListener('submit',e=>{
+    e.preventDefault(); const q=document.getElementById('destination').value.trim();
+    if(q) location.href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(q);
+  });
+  if('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+  }
+</script>
+</body></html>
